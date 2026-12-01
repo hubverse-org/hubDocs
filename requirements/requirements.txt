@@ -8,7 +8,7 @@ anyio==4.16.0
     # via
     #   starlette
     #   watchfiles
-babel==2.18.0
+babel==2.19.0
     # via
     #   pydata-sphinx-theme
     #   sphinx
@@ -32,7 +32,7 @@ docutils>=0.22.4,<0.23
     #   pydata-sphinx-theme
     #   sphinx
     #   sphinx-togglebutton
-filelock==4.2.1
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -67,7 +67,7 @@ myst-parser==5.2.0
     # via hubdocs (pyproject.toml)
 nodeenv==1.12.0
     # via pre-commit
-packaging==26.3
+packaging==26.4
     # via
     #   sphinx
     #   virtualenv
