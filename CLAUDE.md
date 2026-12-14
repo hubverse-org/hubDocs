@@ -9,6 +9,9 @@ This repo generates the Hubverse documentation site at https://docs.hubverse.io/
 ## Commands
 
 ```bash
+# Create the virtual environment (uv picks Python 3.13 from requires-python in pyproject.toml)
+uv venv --seed
+
 # Install dependencies
 uv pip install -r requirements/requirements.txt
 
@@ -21,7 +24,7 @@ uv run pre-commit install
 
 ### Managing dependencies
 
-Never edit `requirements/requirements.txt` directly — it is auto-generated.
+`requirements/requirements.txt` is generated from `pyproject.toml` with `uv pip compile`. Regenerate it inside the Python 3.13 environment instead of changing pinned versions by hand. `uv pip compile` keeps the versions already in the output file; add `--upgrade-package <name>` to move a specific package.
 
 ```bash
 # Add a dependency
@@ -35,6 +38,10 @@ uv pip compile pyproject.toml -o requirements/requirements.txt
 uv pip install -r requirements/requirements.txt
 ```
 
+After any recompile, restore two deliberate hand-edits. Dependabot bumps pinned lines one at a time without checking upstream caps, and these keep its grouped `py-updates` PRs installable:
+- `pydata-sphinx-theme` stays **unpinned**. `sphinx-book-theme` pins it exactly, so pip takes the version from the theme.
+- `docutils` stays a **range** up to the cap set by Sphinx and myst-parser (currently `>=0.23.1,<0.24`).
+
 ## Architecture
 
 All documentation source lives in `docs/source/` as MyST Markdown files. The Sphinx config is at `docs/source/conf.py`.
@@ -43,9 +50,9 @@ All documentation source lives in `docs/source/` as MyST Markdown files. The Sph
 - `schema_version` — the Hub schema version this doc release tracks (e.g. `v6.0.0`). Controls URLs in docson schema widgets throughout the docs.
 - `schema_branch` — overridden automatically by Read the Docs on `main`; set manually when developing against an unreleased schema branch.
 
-**Build pipeline:** Read the Docs installs `requirements/requirements.txt` (not `pyproject.toml`) as specified in `.readthedocs.yaml`. The `uv.lock` file is not used by Read the Docs.
+**Build pipeline:** Read the Docs installs `requirements/requirements.txt` (not `pyproject.toml`) with Python 3.13, as specified in `.readthedocs.yaml`. Change the Python version in `.readthedocs.yaml` and `requires-python` in `pyproject.toml` together.
 
-**Known dependency constraint:** `myst-parser 5.1.0` requires `docutils<0.23`. Dependabot will periodically propose bumping docutils to `>=0.23` — reject those PRs until myst-parser lifts this upper bound.
+**Known dependency constraints:** Sphinx and myst-parser cap `docutils` (currently `<0.24`). Dependabot still proposes bumps past such caps; those PRs fail at install time on Read the Docs and should be closed.
 
 ## Versioning and releases
 
