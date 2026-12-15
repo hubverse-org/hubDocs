@@ -32,7 +32,7 @@ docutils>=0.23.1,<0.24
     #   pydata-sphinx-theme
     #   sphinx
     #   sphinx-togglebutton
-filelock==4.3.2
+filelock==4.5.1
     # via
     #   python-discovery
     #   virtualenv
@@ -40,7 +40,7 @@ h11==0.16.0
     # via uvicorn
 identify==2.6.19
     # via pre-commit
-idna==3.21
+idna==3.22
     # via
     #   anyio
     #   requests
@@ -120,7 +120,7 @@ sphinx-book-theme==1.4.0
     # via hubdocs (pyproject.toml)
 sphinx-design==0.8.0
     # via hubdocs (pyproject.toml)
-sphinx-llms-txt==0.7.1
+sphinx-llms-txt==0.8.0
     # via hubdocs (pyproject.toml)
 sphinx-subfigure==0.3.0
     # via hubdocs (pyproject.toml)
@@ -148,9 +148,9 @@ typing-extensions==4.16.0
     #   beautifulsoup4
 urllib3==2.8.0
     # via requests
-uvicorn==0.55.0
+uvicorn==0.56.0
     # via sphinx-autobuild
-virtualenv==21.16.0
+virtualenv==21.17.4
     # via pre-commit
 watchfiles==1.3.0
     # via sphinx-autobuild
